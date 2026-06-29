@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>19F V10 Engine Rewrite</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <section id="intro" class="cinematic-intro">
+    <div class="cinema-noise"></div>
+
+    <div class="cinema-elevator" id="cinemaElevator">
+      <div class="cinema-vignette"></div>
+
+      <div class="cinema-floor" id="cinemaFloor">17</div>
+
+      <div class="cinema-panel" id="cinemaPanel">
+        <div class="panel-label">ELEVATOR CONTROL</div>
+        <div class="cinema-buttons">
+          <button id="cinema17">17</button>
+          <button id="cinema18">18</button>
+          <button id="cinema19">19</button>
+          <button id="cinemaAlarm">!</button>
+        </div>
+      </div>
+
+      <div class="cinema-wall"></div>
+      <div class="cinema-stranger" id="cinemaStranger">STRANGER</div>
+      <div class="cinema-hand" id="cinemaHand"></div>
+
+      <div class="cinema-door cinema-left" id="cinemaDoorLeft"></div>
+      <div class="cinema-door cinema-right" id="cinemaDoorRight"></div>
+
+      <div class="cinema-caption" id="cinemaCaption">19楼。你的住所。<br>也是这栋建筑的顶层。</div>
+
+      <div class="cinema-rule" id="cinemaRule">
+        <div class="rule-code" id="ruleCode">SYSTEM</div>
+        <div class="rule-head" id="ruleHead">INITIALIZING</div>
+        <div class="rule-text" id="ruleText">规则载入中</div>
+        <div class="rule-extra" id="ruleExtra"></div>
+      </div>
+    </div>
+
+    <div class="cinema-broadcast">
+      <p>SYSTEM BROADCAST</p>
+      <div id="introText">点击屏幕继续</div>
+      <small>CLICK TO CONTINUE</small>
+    </div>
+
+    <button id="skipIntro">跳过序章</button>
+  </section>
+
+  <div id="alarmOverlay" class="alarm-overlay hidden">ALARM ACTIVE</div>
+
+  <main id="game" class="game hidden">
+    <header>
+      <div>
+        <h1>19F</h1>
+        <p>V10 Engine Rewrite｜稳定状态机版本</p>
+      </div>
+      <div id="phaseBadge">PHASE I / PREDICTION</div>
+    </header>
+
+    <section class="layout">
+      <section class="panel">
+        <h2>当前状态</h2>
+        <div class="state-grid">
+          <div><span>回合</span><b id="roundText">1</b></div>
+          <div><span>你的位置</span><b id="playerLocationText">电梯内</b></div>
+          <div><span>当前楼层</span><b id="playerFloorText">17F</b></div>
+          <div><span>电梯</span><b id="elevatorText">17F</b></div>
+          <div><span>报警</span><b id="alarmText">可使用</b></div>
+          <div><span>守卫信号</span><b id="guardSignalText">电梯内无信号</b></div>
+          <div><span>电梯显示屏</span><b id="displayText">▲ 17F</b></div>
+          <div><span>追击者电梯</span><b id="pursuerElevatorText">未使用</b></div>
+        </div>
+
+        <div class="map">
+          <div id="floorScale"></div>
+          <div id="elevatorDot" class="dot elevator">E</div>
+          <div id="playerDot" class="dot player">你</div>
+          <div id="guardDot" class="dot guard">G</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 id="turnTitle">逃逸者行动</h2>
+        <p id="narrative" class="narrative"></p>
+
+        <div class="facility">
+          <h3>电梯设施</h3>
+          <button id="alarmButton" class="alarm-button">使用报警按钮</button>
+          <p id="facilityHint">报警按钮只能在电梯内使用。电梯内无法接收守卫无线电。</p>
+        </div>
+
+        <h3>本回合行动</h3>
+        <div id="actions" class="actions"></div>
+      </section>
+
+      <section class="panel">
+        <h2>逃逸者视角记录</h2>
+        <div id="logBox" class="log"></div>
+      </section>
+
+      <section class="panel">
+        <h2>回合回放 / 总结</h2>
+        <div id="resultBox" class="result">游戏进行中。</div>
+        <div id="replayBox" class="replay"></div>
+        <button id="restartButton" class="restart hidden">重新开始</button>
+      </section>
+    </section>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
